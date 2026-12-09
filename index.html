@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Vitamin Tracker</title>
+
+  <!-- Theme & PWA Config (Android / Samsung S26 Ultra / Desktop) -->
+  <meta name="theme-color" content="#FFFDF7">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- iOS Safari / iPhone 17 Pro Max Config -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Vitamin Tracker">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
+
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --ink: #222222;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background-color: var(--bg);
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* Wrapper จัดการ Safe Area ให้พ้น Dynamic Island / กล้องหน้า */
+    .app-shell {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    iframe#gasFrame {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      border: none;
+      display: block;
+      background-color: var(--bg);
+    }
+
+    /* Splash Screen ระหว่างรอ GAS โหลด */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 999;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 5px 0 var(--ink);
+      overflow: hidden;
+      background: #FCE39D;
+    }
+    .splash-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .splash-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+    .splash-loader {
+      width: 24px;
+      height: 24px;
+      border: 3px solid #E8E3D5;
+      border-top-color: var(--ink);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="splash">
+    <div class="splash-icon">
+      <img src="icon.png" alt="Vitamin Tracker">
+    </div>
+    <div class="splash-title">Vitamin Tracker</div>
+    <div class="splash-loader"></div>
+  </div>
+
+  <div class="app-shell">
+    <iframe
+      id="gasFrame"
+      src="https://script.google.com/macros/s/AKfycbyCVj_cDrWGGKaSYmwFFdfLk1NEbG_wzZ1yuPX5_6b3MxxIQMSpaOJOOwltIVtLOOzjmw/exec"
+      allow="camera; microphone; clipboard-read; clipboard-write"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <script>
+    const frame = document.getElementById('gasFrame');
+    const splash = document.getElementById('splash');
+
+    function hideSplash() {
+      splash.classList.add('hide');
+    }
+
+    frame.addEventListener('load', () => {
+      setTimeout(hideSplash, 300);
+    });
+
+    // Fallback กรณีโหลดช้า ให้ซ่อนหน้า Splash อัตโนมัติหลัง 4 วินาที
+    setTimeout(hideSplash, 4000);
+  </script>
+</body>
+</html>
